@@ -1,0 +1,35 @@
+body{font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif;
+background:#fafafa;color:#333;line-height:1.9;margin:0;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:24px 18px 64px}
+header.site{border-bottom:1px solid #ddd;padding-bottom:12px;margin-bottom:24px}
+header.site .blogtitle{font-size:1.5em;font-weight:bold}
+header.site .subtitle{color:#666;font-size:.9em;margin-top:4px}
+a{color:#3366aa;text-decoration:none}
+a:hover{text-decoration:underline}
+h1.entry-title{font-size:1.4em;line-height:1.5;margin:.2em 0}
+.meta{color:#777;font-size:.88em;margin-bottom:1.2em}
+.meta a{color:#777;text-decoration:underline}
+.entry-body img{max-width:100%;height:auto;display:block;margin:1em auto}
+.entry-body figure{margin:1em 0;text-align:center}
+blockquote{border-left:3px solid #ccc;margin:1em 0;padding:.2em 1em;color:#555;background:#f4f4f4}
+.comments{margin-top:3em;border-top:1px solid #ddd;padding-top:1em}
+.comments h2{font-size:1.1em}
+.comment{border-bottom:1px solid #eee;padding:.8em 0}
+.comment .cname{font-weight:bold}
+.comment .cdate{color:#888;font-size:.85em;margin-left:.6em}
+.comment .creply{color:#888;font-size:.85em}
+.comment .curl{color:#888;font-size:.85em;word-break:break-all}
+.comment p{margin:.4em 0}
+nav.prevnext{display:flex;justify-content:space-between;margin-top:3em;border-top:1px solid #ddd;padding-top:1em;font-size:.92em}
+ul.entries{list-style:none;padding:0}
+ul.entries li{padding:.25em 0;border-bottom:1px dotted #e2e2e2}
+ul.entries .d{color:#888;font-size:.88em;margin-right:.8em}
+.group{margin:1.6em 0}
+.group h2{font-size:1.15em;border-bottom:1px solid #ddd;padding-bottom:.2em}
+.catlist{list-style:none;padding:0}
+.catlist li{display:inline-block;margin:.15em .9em .15em 0}
+.count{color:#999;font-size:.85em}
+.note{background:#f4f4f4;border:1px solid #e2e2e2;padding:.8em 1em;font-size:.92em}
+h2.year{margin-top:1.6em;border-bottom:1px solid #ddd;padding-bottom:.2em}
+h3.month{color:#555;margin-bottom:.2em}
+footer.site{margin-top:4em;border-top:1px solid #ddd;padding-top:1em;color:#999;font-size:.85em}
