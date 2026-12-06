@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I&#x27;m lovin&#x27; it !</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6">
 <style>body{background:#fff}</style></head>
 <body>
 <div class="wrap">
@@ -41,7 +41,7 @@ const PICKS = [{"n": 117, "t": "日　和", "d": "2009.04.11", "img": null, "x":
   document.getElementById('feat').innerHTML = h;
   var order = PICKS.slice();
   for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
-  var PAT = ['sz-d', 'sz-a', 'sz-c', 'sz-a', 'sz-b', 'sz-a', 'sz-e', 'sz-c', 'sz-a', 'sz-b'];
+  var PAT = ['ar-34', 'ar-43', 'ar-11', 'ar-45', 'ar-32', 'ar-11', 'ar-23', 'ar-43', 'ar-34', 'ar-11'];
   var off = Math.floor(Math.random() * PAT.length);
   var mh = '';
   order.forEach(function (e, idx) {

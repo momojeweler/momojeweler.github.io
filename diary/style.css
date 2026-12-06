@@ -32,18 +32,19 @@ ul.entries .d{color:#888;font-size:.88em;margin-right:.8em}
 .note{background:#f4f4f4;border:1px solid #e2e2e2;padding:.8em 1em;font-size:.92em}
 h2.year{margin-top:1.6em;border-bottom:1px solid #ddd;padding-bottom:.2em}
 h3.month{color:#555;margin-bottom:.2em}
-.mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:118px;gap:3px;grid-auto-flow:dense;margin:.6em 0 2em}
-.mtile{position:relative;display:block;overflow:hidden;background:#ececec}
-.mtile img{width:100%;height:100%;object-fit:cover;display:block;margin:0}
+.mosaic{columns:3;column-gap:3px;margin:.6em 0 2em}
+.mtile{position:relative;display:block;overflow:hidden;background:#ececec;margin:0 0 3px;break-inside:avoid}
+.mtile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;margin:0}
+.ar-43{aspect-ratio:4/3}
+.ar-11{aspect-ratio:1/1}
+.ar-34{aspect-ratio:3/4}
+.ar-45{aspect-ratio:4/5}
+.ar-23{aspect-ratio:2/3}
+.ar-32{aspect-ratio:3/2}
+.gnote{color:#999;font-size:.85em;margin:-.4em 0 .8em}
+@media (max-width:560px){.mosaic{columns:2}}
 .mtile .mt{position:absolute;top:0;bottom:0;right:0;writing-mode:vertical-rl;font-family:'Hiragino Mincho ProN','Hiragino Mincho Pro','YuMincho','Yu Mincho','Noto Serif JP',serif;color:#fff;font-size:.9em;letter-spacing:.14em;line-height:1.6;padding:.85em .55em;overflow:hidden;background:linear-gradient(to left,rgba(0,0,0,.40),rgba(0,0,0,0));text-shadow:0 1px 3px rgba(0,0,0,.4)}
 .mtile.noimg .mt{color:#666;background:none;text-shadow:none}
-.sz-a{grid-column:span 2;grid-row:span 2}
-.sz-b{grid-column:span 4;grid-row:span 2}
-.sz-c{grid-column:span 2;grid-row:span 4}
-.sz-d{grid-column:span 4;grid-row:span 4}
-.sz-e{grid-column:span 3;grid-row:span 3}
-.gnote{color:#999;font-size:.85em;margin:-.4em 0 .8em}
-@media (max-width:560px){.mosaic{grid-template-columns:repeat(4,1fr);grid-auto-rows:84px}.sz-e{grid-column:span 2;grid-row:span 3}}
 .feat{margin:1.2em 0 2.4em}
 .feat a{color:inherit}
 .fph{position:relative;display:block;overflow:hidden;background:#eee}
