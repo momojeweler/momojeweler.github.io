@@ -10,8 +10,9 @@ h1.entry-title{font-size:1.4em;line-height:1.5;margin:.2em 0}
 .meta{color:#777;font-size:.88em;margin-bottom:1.2em}
 .meta a{color:#777;text-decoration:underline}
 .entry-body img{max-width:100%;height:auto;display:block;margin:1em auto}
-.entry-body .pair{display:flex;gap:3px;margin:1em 0}
-.entry-body .pair img{flex:1 1 0;min-width:0;width:100%;margin:0}
+.entry-body .pair{margin:1em 0}
+.entry-body .pair img{display:block;margin:0 auto 3px}
+.entry-body .pair img:last-child{margin-bottom:0}
 .entry-body figure{margin:1em 0;text-align:center}
 blockquote{border-left:3px solid #ccc;margin:1em 0;padding:.2em 1em;color:#555;background:#f4f4f4}
 .comments{margin-top:3em;border-top:1px solid #ddd;padding-top:1em}
