@@ -41,11 +41,11 @@ const PICKS = [{"n": 117, "t": "日　和", "d": "2009.04.11", "img": null, "x":
   document.getElementById('feat').innerHTML = h;
   var order = PICKS.slice();
   for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
-  var SZ = [['sz-a', 58], ['sz-b', 70], ['sz-c', 80], ['sz-d', 88], ['sz-e', 100]];
-  function pickSize() { var r = Math.random() * 100; for (var k = 0; k < SZ.length; k++) { if (r < SZ[k][1]) return SZ[k][0]; } return 'sz-a'; }
+  var PAT = ['sz-d', 'sz-a', 'sz-c', 'sz-a', 'sz-b', 'sz-a', 'sz-e', 'sz-c', 'sz-a', 'sz-b'];
+  var off = Math.floor(Math.random() * PAT.length);
   var mh = '';
-  order.forEach(function (e) {
-    mh += '<a class="mtile ' + pickSize() + (e.img ? '' : ' noimg') + '" href="entry/entry-' + e.n + '.html">' +
+  order.forEach(function (e, idx) {
+    mh += '<a class="mtile ' + PAT[(idx + off) % PAT.length] + (e.img ? '' : ' noimg') + '" href="entry/entry-' + e.n + '.html">' +
       (e.img ? '<img src="' + e.img + '" alt="' + esc(e.t) + '" loading="lazy">' : '') +
       '<span class="mt">' + esc(e.t) + '</span></a>';
   });
