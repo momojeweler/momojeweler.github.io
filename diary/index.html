@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I&#x27;m lovin&#x27; it !</title>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <style>body{background:#fff}</style></head>
 <body>
 <div class="wrap">
@@ -42,32 +42,64 @@ const PICKS = [{"n": 117, "t": "日　和", "d": "2009.04.11", "img": null, "x":
   for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
   var mEl = document.getElementById('mosaic');
   var wide = mEl.clientWidth >= 880;
-  var TPL, RTO, FALL;
-  if (wide) {
-    TPL = [[2, 2], [3, 1], [4], [1, 3], [2, 1, 1], [2, 2], [1, 2, 1], [3, 1], [1, 1, 2], [2, 2]];
-    RTO = [[1, 1], [5, 4], [4, 5], [1, 1], [3, 4], [5, 4]];
-    FALL = {1: [4], 2: [2, 2], 3: [2, 1, 1]};
-  } else {
-    TPL = [[1, 2], [2, 1], [3], [1, 1, 1], [1, 2], [2, 1], [1, 1, 1], [3]];
-    RTO = [[4, 3], [1, 1], [5, 4], [3, 4], [1, 1]];
-    FALL = {1: [3], 2: [1, 2]};
+  function tile(e, style) {
+    return '<a class="mtile" style="' + style + '" href="entry/entry-' + e.n + '.html">' +
+      '<img src="' + e.img + '" alt="' + esc(e.t) + '" loading="lazy">' +
+      '<span class="mt">' + esc(e.t) + '</span></a>';
   }
-  var toff = Math.floor(Math.random() * TPL.length), roff = Math.floor(Math.random() * RTO.length);
-  var mh = '', pos = 0, row = 0;
-  while (pos < order.length) {
-    var rem = order.length - pos;
-    var tpl = TPL[(row + toff) % TPL.length];
-    if (tpl.length > rem) tpl = FALL[rem];
-    var rt = RTO[(row + roff) % RTO.length];
-    mh += '<div class="mrow">';
-    for (var k = 0; k < tpl.length; k++) {
-      var e = order[pos++], s = tpl[k];
-      mh += '<a class="mtile" style="flex-grow:' + s + ';aspect-ratio:' + (s * rt[0]) + '/' + rt[1] + '" href="entry/entry-' + e.n + '.html">' +
-        '<img src="' + e.img + '" alt="' + esc(e.t) + '" loading="lazy">' +
-        '<span class="mt">' + esc(e.t) + '</span></a>';
+  var mh = '', pos = 0;
+  if (wide) {
+    var TPL = [[2, 2], [3, 1], [4], [1, 3], [2, 1, 1], [2, 2], [1, 2, 1], [3, 1], [1, 1, 2], [2, 2]];
+    var RTO = [[1, 1], [5, 4], [4, 5], [1, 1], [3, 4], [5, 4]];
+    var FALL = {1: [4], 2: [2, 2], 3: [2, 1, 1]};
+    var toff = Math.floor(Math.random() * TPL.length), roff = Math.floor(Math.random() * RTO.length);
+    var row = 0;
+    while (pos < order.length) {
+      var rem = order.length - pos;
+      var tpl = TPL[(row + toff) % TPL.length];
+      if (tpl.length > rem) tpl = FALL[rem];
+      var rt = RTO[(row + roff) % RTO.length];
+      mh += '<div class="mrow">';
+      for (var k = 0; k < tpl.length; k++) {
+        var s = tpl[k];
+        mh += tile(order[pos++], 'flex-grow:' + s + ';aspect-ratio:' + (s * rt[0]) + '/' + rt[1]);
+      }
+      mh += '</div>';
+      row++;
     }
-    mh += '</div>';
-    row++;
+  } else {
+    function stack2(grow) {
+      var h = '<div class="mcol" style="flex-grow:' + grow + '">';
+      h += tile(order[pos++], '');
+      h += tile(order[pos++], '');
+      return h + '</div>';
+    }
+    function rowOf(spans, rt) {
+      var h = '<div class="mrow">';
+      for (var k = 0; k < spans.length; k++) {
+        var s = spans[k];
+        h += tile(order[pos++], 'flex-grow:' + s + ';aspect-ratio:' + (s * rt[0]) + '/' + rt[1]);
+      }
+      return h + '</div>';
+    }
+    var BLOCKS = ['A', 'r12', 'B', 'r111t', 'a', 'r21', 'b', 'r3', 'A', 'r111', 'B', 'r12'];
+    var boff = Math.floor(Math.random() * BLOCKS.length), bi = 0;
+    while (pos < order.length) {
+      var rem = order.length - pos;
+      if (rem < 3) { mh += rowOf(rem === 1 ? [3] : [1, 2], [1, 1]); break; }
+      var b = BLOCKS[(bi + boff) % BLOCKS.length];
+      var bar = (bi % 2 === 0) ? '3/1.95' : '3/2.15';
+      bi++;
+      if (b === 'A') { mh += '<div class="mrow" style="aspect-ratio:' + bar + '">' + stack2(1) + tile(order[pos++], 'flex-grow:2') + '</div>'; }
+      else if (b === 'a') { mh += '<div class="mrow" style="aspect-ratio:' + bar + '">' + tile(order[pos++], 'flex-grow:2') + stack2(1) + '</div>'; }
+      else if (b === 'B') { mh += '<div class="mrow" style="aspect-ratio:' + bar + '">' + tile(order[pos++], 'flex-grow:1') + stack2(2) + '</div>'; }
+      else if (b === 'b') { mh += '<div class="mrow" style="aspect-ratio:' + bar + '">' + stack2(2) + tile(order[pos++], 'flex-grow:1') + '</div>'; }
+      else if (b === 'r12') { mh += rowOf([1, 2], [4, 3]); }
+      else if (b === 'r21') { mh += rowOf([2, 1], [1, 1]); }
+      else if (b === 'r111t') { mh += rowOf([1, 1, 1], [3, 4]); }
+      else if (b === 'r111') { mh += rowOf([1, 1, 1], [1, 1]); }
+      else if (b === 'r3') { mh += rowOf([3], [5, 4]); }
+    }
   }
   mEl.innerHTML = mh;
 })();
