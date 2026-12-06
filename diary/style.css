@@ -103,4 +103,14 @@ details.catd .mk{margin-left:.8em}
 .onetitle a{color:#333;text-decoration:none}
 .odate{font-size:.72rem;color:#999;margin-left:.7em}
 .norow{display:block;padding:.35em .2em;color:#333;text-decoration:none;font-size:.95rem}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:.2em 0 .7em;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.ccard{position:relative;flex:0 0 42%;max-width:230px;aspect-ratio:4/5;border:0;padding:0;background:#ececec;cursor:pointer;scroll-snap-align:start;overflow:hidden;font:inherit;text-align:left}
+@media (min-width:700px){.ccard{flex-basis:200px}}
+.ccard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ccard .cname{position:absolute;left:0;right:0;bottom:0;padding:1.7em .6em .55em;color:#fff;font-family:'Hiragino Mincho ProN','Hiragino Mincho Pro','YuMincho','Yu Mincho','Noto Serif JP',serif;font-size:1.02rem;line-height:1.35;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0));text-shadow:0 1px 3px rgba(0,0,0,.4);word-break:break-all}
+.ccard .ccount{position:absolute;top:.45em;right:.55em;color:#fff;font-size:.7rem;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.ccard.on{outline:2px solid #968c7a;outline-offset:-2px}
+.ccard.noimg .cname{color:#555;background:none;text-shadow:none}
+.ccard.noimg .ccount{color:#888;text-shadow:none}
+.cpanel{padding:.3em 0 .7em}
 footer.site{margin-top:4em;border-top:1px solid #ddd;padding-top:1em;color:#999;font-size:.85em}
