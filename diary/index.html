@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I&#x27;m lovin&#x27; it !</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <style>body{background:#fff}</style></head>
 <body>
 <div class="wrap">
@@ -38,17 +38,38 @@ const PICKS = [{"n": 117, "t": "日　和", "d": "2009.04.11", "img": null, "x":
   if (sel[4]) h += '<div class="frow">' + txt(sel[4]) + pho(sel[4], '50%', '4/5') + '</div>';
   if (sel[5]) h += hero(sel[5], 'fF');
   document.getElementById('feat').innerHTML = h;
-  var order = PICKS.slice();
+  var order = PICKS.filter(function (p) { return p.img; });
   for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
-  var PAT = ['ar-34', 'ar-43', 'ar-11', 'ar-45', 'ar-32', 'ar-11', 'ar-23', 'ar-43', 'ar-34', 'ar-11'];
-  var off = Math.floor(Math.random() * PAT.length);
-  var mh = '';
-  order.forEach(function (e, idx) {
-    mh += '<a class="mtile ' + PAT[(idx + off) % PAT.length] + (e.img ? '' : ' noimg') + '" href="entry/entry-' + e.n + '.html">' +
-      (e.img ? '<img src="' + e.img + '" alt="' + esc(e.t) + '" loading="lazy">' : '') +
-      '<span class="mt">' + esc(e.t) + '</span></a>';
-  });
-  document.getElementById('mosaic').innerHTML = mh;
+  var mEl = document.getElementById('mosaic');
+  var wide = mEl.clientWidth >= 880;
+  var TPL, RTO, FALL;
+  if (wide) {
+    TPL = [[3, 2], [5], [2, 2, 1], [2, 3], [1, 3, 1], [4, 1], [2, 1, 2], [1, 4], [3, 1, 1], [1, 1, 3], [2, 3], [1, 2, 2]];
+    RTO = [[1, 1], [4, 5], [5, 4], [2, 3], [4, 5], [1, 1], [5, 4]];
+    FALL = {1: [5], 2: [3, 2], 3: [2, 2, 1], 4: [2, 1, 1, 1]};
+  } else {
+    TPL = [[1, 1], [2], [1, 1], [1, 1], [2]];
+    RTO = [[2, 1], [3, 2], [5, 3], [2, 1]];
+    FALL = {1: [2]};
+  }
+  var toff = Math.floor(Math.random() * TPL.length), roff = Math.floor(Math.random() * RTO.length);
+  var mh = '', pos = 0, row = 0;
+  while (pos < order.length) {
+    var rem = order.length - pos;
+    var tpl = TPL[(row + toff) % TPL.length];
+    if (tpl.length > rem) tpl = FALL[rem];
+    var rt = RTO[(row + roff) % RTO.length];
+    mh += '<div class="mrow">';
+    for (var k = 0; k < tpl.length; k++) {
+      var e = order[pos++], s = tpl[k];
+      mh += '<a class="mtile" style="flex-grow:' + s + ';aspect-ratio:' + (s * rt[0]) + '/' + rt[1] + '" href="entry/entry-' + e.n + '.html">' +
+        '<img src="' + e.img + '" alt="' + esc(e.t) + '" loading="lazy">' +
+        '<span class="mt">' + esc(e.t) + '</span></a>';
+    }
+    mh += '</div>';
+    row++;
+  }
+  mEl.innerHTML = mh;
 })();
 </script>
 </div>
