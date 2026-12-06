@@ -47,25 +47,40 @@ const PICKS = [{"n": 117, "t": "日　和", "d": "2009.04.11", "img": null, "x":
       '<img src="' + e.img + '" alt="' + esc(e.t) + '" loading="lazy">' +
       '<span class="mt">' + esc(e.t) + '</span></a>';
   }
+  function pickW(pairs) {
+    var tot = 0, i, r;
+    for (i = 0; i < pairs.length; i++) tot += pairs[i][1];
+    r = Math.random() * tot;
+    for (i = 0; i < pairs.length; i++) { r -= pairs[i][1]; if (r < 0) return pairs[i][0]; }
+    return pairs[pairs.length - 1][0];
+  }
   var mh = '', pos = 0;
   if (wide) {
-    var TPL = [[2, 2], [3, 1], [4], [1, 3], [2, 1, 1], [2, 2], [1, 2, 1], [3, 1], [1, 1, 2], [2, 2]];
-    var RTO = [[1, 1], [5, 4], [4, 5], [1, 1], [3, 4], [5, 4]];
-    var FALL = {1: [4], 2: [2, 2], 3: [2, 1, 1]};
-    var toff = Math.floor(Math.random() * TPL.length), roff = Math.floor(Math.random() * RTO.length);
-    var row = 0;
+    var FALLW = {1: [4], 2: [2, 2], 3: [2, 1, 1]};
+    var RTOW = [[1, 1], [5, 4], [4, 5], [1, 1], [3, 4], [5, 4]];
+    var lastTpl = '';
     while (pos < order.length) {
       var rem = order.length - pos;
-      var tpl = TPL[(row + toff) % TPL.length];
-      if (tpl.length > rem) tpl = FALL[rem];
-      var rt = RTO[(row + roff) % RTO.length];
+      var tpl, key = '';
+      if (rem < 4) { tpl = FALLW[rem]; }
+      else {
+        do {
+          var kind = pickW([['pair', 3], ['big1', 3], ['full', 1], ['trio', 2], ['mid', 1]]);
+          if (kind === 'pair') { tpl = [2, 2]; key = 'pair'; }
+          else if (kind === 'big1') { tpl = Math.random() < 0.5 ? [3, 1] : [1, 3]; key = 'big1'; }
+          else if (kind === 'full') { tpl = [4]; key = 'full'; }
+          else if (kind === 'trio') { tpl = Math.random() < 0.5 ? [2, 1, 1] : [1, 1, 2]; key = 'trio'; }
+          else { tpl = [1, 2, 1]; key = 'mid'; }
+        } while (key === lastTpl && Math.random() < 0.7);
+        lastTpl = key;
+      }
+      var rt = RTOW[Math.floor(Math.random() * RTOW.length)];
       mh += '<div class="mrow">';
       for (var k = 0; k < tpl.length; k++) {
         var s = tpl[k];
         mh += tile(order[pos++], 'flex-grow:' + s + ';aspect-ratio:' + (s * rt[0]) + '/' + rt[1]);
       }
       mh += '</div>';
-      row++;
     }
   } else {
     function stack2(grow) {
@@ -82,23 +97,26 @@ const PICKS = [{"n": 117, "t": "日　和", "d": "2009.04.11", "img": null, "x":
       }
       return h + '</div>';
     }
-    var BLOCKS = ['A', 'r12', 'B', 'r111t', 'a', 'r21', 'b', 'r3', 'A', 'r111', 'B', 'r12'];
-    var boff = Math.floor(Math.random() * BLOCKS.length), bi = 0;
+    var lastB = '', runB = 0;
     while (pos < order.length) {
       var rem = order.length - pos;
       if (rem < 3) { mh += rowOf(rem === 1 ? [3] : [1, 2], [1, 1]); break; }
-      var b = BLOCKS[(bi + boff) % BLOCKS.length];
-      var bar = (bi % 2 === 0) ? '3/1.95' : '3/2.15';
-      bi++;
-      if (b === 'A') { mh += '<div class="mrow" style="aspect-ratio:' + bar + '">' + stack2(1) + tile(order[pos++], 'flex-grow:2') + '</div>'; }
-      else if (b === 'a') { mh += '<div class="mrow" style="aspect-ratio:' + bar + '">' + tile(order[pos++], 'flex-grow:2') + stack2(1) + '</div>'; }
-      else if (b === 'B') { mh += '<div class="mrow" style="aspect-ratio:' + bar + '">' + tile(order[pos++], 'flex-grow:1') + stack2(2) + '</div>'; }
-      else if (b === 'b') { mh += '<div class="mrow" style="aspect-ratio:' + bar + '">' + stack2(2) + tile(order[pos++], 'flex-grow:1') + '</div>'; }
-      else if (b === 'r12') { mh += rowOf([1, 2], [4, 3]); }
-      else if (b === 'r21') { mh += rowOf([2, 1], [1, 1]); }
-      else if (b === 'r111t') { mh += rowOf([1, 1, 1], [3, 4]); }
-      else if (b === 'r111') { mh += rowOf([1, 1, 1], [1, 1]); }
-      else if (b === 'r3') { mh += rowOf([3], [5, 4]); }
+      var b = pickW([['big', 3], ['tall', 3], ['row12', 3], ['row111', 2], ['row3', 1]]);
+      if (b === lastB) { runB++; if (runB >= 2) { b = (b === 'big') ? 'tall' : 'big'; runB = 0; } } else { runB = 0; }
+      lastB = b;
+      var mir = Math.random() < 0.5;
+      var bar = Math.random() < 0.5 ? '3/1.95' : '3/2.15';
+      if (b === 'big') {
+        mh += '<div class="mrow" style="aspect-ratio:' + bar + '">' + (mir ? tile(order[pos++], 'flex-grow:2') + stack2(1) : stack2(1) + tile(order[pos++], 'flex-grow:2')) + '</div>';
+      } else if (b === 'tall') {
+        mh += '<div class="mrow" style="aspect-ratio:' + bar + '">' + (mir ? stack2(2) + tile(order[pos++], 'flex-grow:1') : tile(order[pos++], 'flex-grow:1') + stack2(2)) + '</div>';
+      } else if (b === 'row12') {
+        mh += rowOf(mir ? [2, 1] : [1, 2], pickW([[[4, 3], 1], [[1, 1], 1]]));
+      } else if (b === 'row111') {
+        mh += rowOf([1, 1, 1], pickW([[[3, 4], 1], [[1, 1], 1], [[4, 3], 1]]));
+      } else {
+        mh += rowOf([3], pickW([[[5, 4], 1], [[1, 1], 1]]));
+      }
     }
   }
   mEl.innerHTML = mh;
