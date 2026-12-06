@@ -72,4 +72,30 @@ details.comments summary::-webkit-details-marker{display:none}
 details.comments summary::before{content:'+ ';color:#bbb}
 details.comments[open] summary::before{content:'− '}
 details.comments[open] summary{margin-bottom:1em}
+.sec-label{font-size:.72rem;letter-spacing:.35em;color:#999;margin:3.2em 0 0}
+.sec-title{font-size:1.55em;margin:.25em 0 .8em;font-weight:700}
+.catrows{border-bottom:1px solid #d8d0c4}
+.crow{display:flex;justify-content:space-between;align-items:baseline;gap:1em;padding:.8em .2em;border-top:1px solid #d8d0c4;color:#333;text-decoration:none}
+.crow .cn{font-family:'Hiragino Mincho ProN','Hiragino Mincho Pro','YuMincho','Yu Mincho','Noto Serif JP',serif;font-size:1.4rem}
+.crow .hash{color:#968c7a;margin-right:.3em}
+.crow .cc{font-size:.75rem;color:#999;white-space:nowrap}
+.year-h{font-family:'Hiragino Mincho ProN','Hiragino Mincho Pro','YuMincho','Yu Mincho','Noto Serif JP',serif;font-size:1.25rem;color:#786f60;margin:1.9em 0 .3em}
+.yblock{border-bottom:1px solid #d8d0c4}
+details.month{border-top:1px solid #d8d0c4}
+details.month summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:.8em;padding:.75em .2em}
+details.month summary::-webkit-details-marker{display:none}
+details.month .mn{font-family:'Hiragino Mincho ProN','Hiragino Mincho Pro','YuMincho','Yu Mincho','Noto Serif JP',serif;font-size:1.2rem}
+details.month .mc{font-size:.75rem;color:#999}
+details.month .mk{margin-left:auto;color:#968c7a;font-size:1.1rem}
+details.month .mk::after{content:"+"}
+details.month[open ] .mk::after{content:"−"}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:.1em 0 .9em}
+.mgrid a{display:block;line-height:0}
+.mgrid img{width:100%;aspect-ratio:1;object-fit:cover}
+.mgrid.one{grid-template-columns:1fr}
+.mgrid.one img{aspect-ratio:auto;object-fit:contain}
+.onetitle{font-family:'Hiragino Mincho ProN','Hiragino Mincho Pro','YuMincho','Yu Mincho','Noto Serif JP',serif;font-size:1.05rem;margin:.1em 0 1em}
+.onetitle a{color:#333;text-decoration:none}
+.odate{font-size:.72rem;color:#999;margin-left:.7em}
+.norow{display:block;padding:.35em .2em;color:#333;text-decoration:none;font-size:.95rem}
 footer.site{margin-top:4em;border-top:1px solid #ddd;padding-top:1em;color:#999;font-size:.85em}
