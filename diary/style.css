@@ -86,9 +86,14 @@ details.month summary{list-style:none;cursor:pointer;display:flex;align-items:ba
 details.month summary::-webkit-details-marker{display:none}
 details.month .mn{font-family:'Hiragino Mincho ProN','Hiragino Mincho Pro','YuMincho','Yu Mincho','Noto Serif JP',serif;font-size:1.2rem}
 details.month .mc{font-size:.75rem;color:#999}
-details.month .mk{margin-left:auto;color:#968c7a;font-size:1.1rem}
-details.month .mk::after{content:"+"}
-details.month[open ] .mk::after{content:"−"}
+details.month .mk,details.catd .mk{margin-left:auto;color:#968c7a;font-size:1.1rem}
+details.month .mk::after,details.catd .mk::after{content:"+"}
+details.month[open ] .mk::after,details.catd[open ] .mk::after{content:"−"}
+details.catd{border-top:1px solid #d8d0c4}
+details.catd summary{list-style:none;cursor:pointer;border-top:none;justify-content:flex-start}
+details.catd summary::-webkit-details-marker{display:none}
+details.catd .cc{margin-left:auto}
+details.catd .mk{margin-left:.8em}
 .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:.1em 0 .9em}
 .mgrid a{display:block;line-height:0}
 .mgrid img{width:100%;aspect-ratio:1;object-fit:cover}
