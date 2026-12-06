@@ -32,4 +32,10 @@ ul.entries .d{color:#888;font-size:.88em;margin-right:.8em}
 .note{background:#f4f4f4;border:1px solid #e2e2e2;padding:.8em 1em;font-size:.92em}
 h2.year{margin-top:1.6em;border-bottom:1px solid #ddd;padding-bottom:.2em}
 h3.month{color:#555;margin-bottom:.2em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:1.2em 0 2.2em}
+.tile{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#e9e9e9}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;margin:0}
+.tile-t{position:absolute;left:0;right:0;bottom:0;padding:1.5em .55em .5em;color:#fff;font-weight:700;font-size:.82em;line-height:1.4;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile.noimg{display:flex;align-items:center;justify-content:center}
+.tile.noimg .tile-t{position:static;background:none;color:#666;text-align:center;padding:.5em}
 footer.site{margin-top:4em;border-top:1px solid #ddd;padding-top:1em;color:#999;font-size:.85em}
